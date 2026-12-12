@@ -40,8 +40,8 @@
   --border-2:#D1D9E6;
   --bg-soft:#F0F4FA;
   --bg-page:#F7F9FD;
-  /* 被外层页面 iframe 嵌入时的顶部避让高度（等于外层导航栏高度），不嵌入时改为 0 */
-  --embed-top:72px;
+  /* 被外层页面 iframe 嵌入时，顶部额外留出的白边高度（外层已有间距，这里只补一点点），不嵌入时改为 0 */
+  --embed-top:12px;
   --free:#00A76F;
   --free-bg:#E2F8EF;
   --price:#FF7A1A;
@@ -57,6 +57,8 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{font-family:var(--font);color:var(--text);background:var(--bg-page);line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased;padding-top:var(--embed-top)}
+/* 顶部留白区：纯白，与外层白色导航自然衔接 */
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:var(--embed-top);background:#fff;z-index:99;pointer-events:none}
 a{text-decoration:none;color:inherit}
 img{max-width:100%;display:block}
 button{font-family:inherit}
@@ -2996,10 +2998,10 @@ var TARGETS = {
   R8: { name: 'AI 工作坊',   price: '¥100,000/套', free: false, personal: false, link: 'enterprise', cta: '获取企业培训方案', reason: '落地闭环：30 人小班，1 天线下共创 + 2 周陪跑，产出业务作品。' }
 };
 
-/* 主推荐规则：answers = 人数, 基础, 目标, 方式
+/* 主推荐规则：answers = [人数, 基础, 目标, 方式]
    目标：0 自己能上手 · 1 团队都会用 · 2 用 AI 提效 */
 function pickTarget(a) {
-  var size = a0, base = a1, goal = a2, mode = a3;
+  var size = a[0], base = a[1], goal = a[2], mode = a[3];
   var solo = size === 0;
   var hundredPlus = size >= 3;
 
@@ -3031,22 +3033,22 @@ function pickTarget(a) {
 
 /* 「也可以考虑」 候选顺序 */
 var ALTS = {
-  l0: 'l1', 'l2', l1: 'l0', 'l2', 'R4', l2: 'l1', 'R6',
-  R4: 'l1', 'R5', R5: 'R6', 'R7', R6: 'R5', 'R7',
-  R7: 'R6', 'R5', R8: 'l1', 'l2'
+  l0: ['l1', 'l2'], l1: ['l0', 'l2', 'R4'], l2: ['l1', 'R6'],
+  R4: ['l1', 'R5'], R5: ['R6', 'R7'], R6: ['R5', 'R7'],
+  R7: ['R6', 'R5'], R8: ['l1', 'l2']
 };
 
 /* 备选：按目标补一个付费档位，再按 ALTS 补齐 */
 function pickAlts(primary, a) {
-  var solo = a0 === 0, goal = a2, mode = a3, extra = '';
+  var solo = a[0] === 0, goal = a[2], mode = a[3], extra = '';
   if (!solo && goal === 2) extra = 'R8';
-  else if (!solo && goal === 1) extra = a1 === 0 ? 'R5' : (a1 === 2 ? 'R7' : 'R6');
+  else if (!solo && goal === 1) extra = a[1] === 0 ? 'R5' : (a[1] === 2 ? 'R7' : 'R6');
   /* AI 目标只给免费营做备选：线上为主先推线上营，线下面对面先推线下营 */
   var pool = primary === 'R8'
     ? (mode === 2 ? ['l2', 'l1'] : ['l1', 'l2'])
     : (ALTS[primary] || []);
   var out = [];
-  extra.concat(pool).forEach(function (k) {
+  [extra].concat(pool).forEach(function (k) {
     if (!k || k === primary || out.indexOf(k) > -1) return;
     if (solo && TARGETS[k].personal === false) return;  // 个人不推企业级档位
     if (goal !== 2 && k === 'R8') return;               // AI 工作坊只对 AI 目标出现
@@ -3058,9 +3060,9 @@ function pickAlts(primary, a) {
 
 /* 身份速选（按选项文字匹配） */
 var PRESETS = {
-  beginner: '仅我自己', '零基础', '自己能上手', '免费优先',
-  improver: '仅我自己', '用过基础功能', '用 AI 提效', '线上为主',
-  owner:    '10–100 人', '用过基础功能', '团队都会用', '线下面对面'
+  beginner: ['仅我自己', '零基础', '自己能上手', '免费优先'],
+  improver: ['仅我自己', '用过基础功能', '用 AI 提效', '线上为主'],
+  owner:    ['10–100 人', '用过基础功能', '团队都会用', '线下面对面']
 };
 
 /* ============================================================
@@ -3081,7 +3083,7 @@ var PRESETS = {
   }
 
   /* ---------- 排期 ---------- */
-  var TYPE_MAP = { camp: '训练营', 'tp-camp', live: '直播', 'tp-live', offline: '线下活动', 'tp-offline' };
+  var TYPE_MAP = { camp: ['训练营', 'tp-camp'], live: ['直播', 'tp-live'], offline: ['线下活动', 'tp-offline'] };
   function renderSchedule(filter) {
     var list = $('#scheduleList');
     var items = CONFIG.schedule.filter(function (it) { return filter === 'all' || it.type === filter; });
@@ -3370,7 +3372,7 @@ var PRESETS = {
   /* ============================================================
      视图路由（hash 切换）与子视图渲染
      ============================================================ */
-  var VIEW_KEYS = 'home', 'courses', 'live', 'camp', 'offline', 'enterprise';
+  var VIEW_KEYS = ['home', 'courses', 'live', 'camp', 'offline', 'enterprise'];
   var VIEW_TITLES = {
     home: '学习广场 · Quick BI × AIPro 学习体系',
     courses: '在线课堂 · 学习广场',
@@ -3648,7 +3650,7 @@ var PRESETS = {
 <script>
 (function(){
   var rolls = document.querySelectorAll('.prize-roll');
-  for (var i = 0; i < rolls.length; i++) { rollsi.innerHTML += rollsi.innerHTML; }
+  for (var i = 0; i < rolls.length; i++) { rolls[i].innerHTML += rolls[i].innerHTML; }
 })();
 </script>
 <!-- service compare: column hover highlight + module catalog toggle -->
@@ -3949,3 +3951,4 @@ var PRESETS = {
 </script>
 </body>
 </html>
+
