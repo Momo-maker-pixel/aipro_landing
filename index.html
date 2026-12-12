@@ -40,6 +40,8 @@
   --border-2:#D1D9E6;
   --bg-soft:#F0F4FA;
   --bg-page:#F7F9FD;
+  /* 被外层页面 iframe 嵌入时的顶部避让高度（等于外层导航栏高度），不嵌入时改为 0 */
+  --embed-top:72px;
   --free:#00A76F;
   --free-bg:#E2F8EF;
   --price:#FF7A1A;
@@ -54,13 +56,13 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:var(--font);color:var(--text);background:var(--bg-page);line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased}
+body{font-family:var(--font);color:var(--text);background:var(--bg-page);line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased;padding-top:var(--embed-top)}
 a{text-decoration:none;color:inherit}
 img{max-width:100%;display:block}
 button{font-family:inherit}
 ul{list-style:none}
 ::selection{background:rgba(15,107,255,.18)}
-section{scroll-margin-top:84px}
+section{scroll-margin-top:calc(84px + var(--embed-top))}
 .container{max-width:1200px;margin:0 auto;padding:0 24px}
 .sec{padding:88px 0}
 /* 区块之间靠背景色区分，不加分隔线（色块直接相接，参考 Coframe 版式） */
@@ -117,7 +119,7 @@ section{scroll-margin-top:84px}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
 /* ============ ① 公告条 + 顶部导航（Coframe 式：顶部公告条 + 浮动圆角胶囊栏） ============ */
-.site-head{position:fixed;top:8px;left:0;right:0;z-index:100;padding:0 14px;pointer-events:none}
+.site-head{position:fixed;top:calc(8px + var(--embed-top));left:0;right:0;z-index:100;padding:0 14px;pointer-events:none}
 .view:not(#view-home){padding-top:0}
 /* 玻璃胶囊：半透明白底 + 背景模糊，导航项 hover/active 用浅色底块（v24 方案） */
 .head-inner{pointer-events:auto;width:fit-content;max-width:100%;margin:0 auto;padding:4px 8px;min-height:0;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:999px;box-shadow:0 6px 18px -14px rgba(23,48,94,.20)}
@@ -182,7 +184,7 @@ section{scroll-margin-top:84px}
 .hero-media{position:absolute;inset:0;overflow:hidden;background:#090B15;pointer-events:none}
 .hero-video{display:block;width:100%;height:100%;object-fit:cover}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.62) 45%,rgba(0,0,0,.94) 100%)}
-.home-hero{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;min-height:100svh;padding:110px 24px 96px;text-align:center}
+.home-hero{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(100vh - var(--embed-top));min-height:calc(100svh - var(--embed-top));padding:110px 24px 96px;text-align:center}
 .hh-kicker{font-size:12.5px;font-weight:700;letter-spacing:4px;color:rgba(255,255,255,.58)}
 .kv .hh-title{margin-top:22px;font-family:var(--serif);font-size:clamp(46px,6.5vw,86px);line-height:1.08;color:#fff;letter-spacing:.02em;font-weight:500}
 .hh-accent{background:linear-gradient(96deg,#9CC4FF 0%,#4C8DFF 55%,#0F6BFF 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
@@ -211,7 +213,7 @@ section{scroll-margin-top:84px}
 @media (prefers-reduced-motion:reduce){.hh-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center}.hh-set{flex-wrap:wrap;justify-content:center;padding-right:0}.hh-set+.hh-set{display:none}}
 
 /* 锚点定位 */
-#ent-video,#ent-camp,#ent-std,#ent-topic,#ent-ai{scroll-margin-top:96px}
+#ent-video,#ent-camp,#ent-std,#ent-topic,#ent-ai{scroll-margin-top:calc(96px + var(--embed-top))}
 
 /* ============ ③ 学习阶梯 ============ */
 .ladder{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:end}
@@ -923,8 +925,8 @@ section{scroll-margin-top:84px}
   .sec{padding:68px 0}
 }
 @media (max-width:820px){
-  section{scroll-margin-top:76px}
-  .site-head{top:6px;padding:0 8px}
+  section{scroll-margin-top:calc(76px + var(--embed-top))}
+  .site-head{top:calc(6px + var(--embed-top));padding:0 8px}
 .view:not(#view-home){padding-top:0}
 .home-hero{padding-top:128px}
   .head-inner{flex-wrap:wrap;padding:4px 8px;gap:8px 12px;min-height:0;border-radius:16px}
@@ -944,7 +946,7 @@ section{scroll-margin-top:84px}
   .quiz{padding:28px 20px}
   .photo-grid{grid-template-columns:repeat(2,1fr)}
   #view-home .sec-head{margin-bottom:30px}
-  .home-hero{padding:80px 20px 56px;min-height:100vh;min-height:100svh}
+  .home-hero{padding:80px 20px 56px;min-height:calc(100vh - var(--embed-top));min-height:calc(100svh - var(--embed-top))}
   .hh-sub{font-size:15.5px;margin-top:20px}
   .hh-search{gap:8px;padding:5px 5px 5px 12px}
   .hh-search-btn{width:30px;height:30px}
@@ -1222,7 +1224,7 @@ section{scroll-margin-top:84px}
 
   <div class="hero-media" aria-hidden="true">
     <!-- Hero background video: 远程 CDN 视频，静音循环自动播放 -->
-    <video class="hero-video" autoplay muted loop playsinline preload="auto">
+    <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="./assets/hero-aipro.webp">
       <source src="https://cloud.video.taobao.com/vod/e7WUQE7jNNYaWINTM5RWwVfCrWA6J2OrLO_hWD6D8yI.mp4" type="video/mp4">
     </video>
     <!-- 黑色渐变蒙版：顶部 60% → 中部 40% → 底部 75%（与参考站一致） -->
@@ -2994,10 +2996,10 @@ var TARGETS = {
   R8: { name: 'AI 工作坊',   price: '¥100,000/套', free: false, personal: false, link: 'enterprise', cta: '获取企业培训方案', reason: '落地闭环：30 人小班，1 天线下共创 + 2 周陪跑，产出业务作品。' }
 };
 
-/* 主推荐规则：answers = [人数, 基础, 目标, 方式]
+/* 主推荐规则：answers = 人数, 基础, 目标, 方式
    目标：0 自己能上手 · 1 团队都会用 · 2 用 AI 提效 */
 function pickTarget(a) {
-  var size = a[0], base = a[1], goal = a[2], mode = a[3];
+  var size = a0, base = a1, goal = a2, mode = a3;
   var solo = size === 0;
   var hundredPlus = size >= 3;
 
@@ -3029,22 +3031,22 @@ function pickTarget(a) {
 
 /* 「也可以考虑」 候选顺序 */
 var ALTS = {
-  l0: ['l1', 'l2'], l1: ['l0', 'l2', 'R4'], l2: ['l1', 'R6'],
-  R4: ['l1', 'R5'], R5: ['R6', 'R7'], R6: ['R5', 'R7'],
-  R7: ['R6', 'R5'], R8: ['l1', 'l2']
+  l0: 'l1', 'l2', l1: 'l0', 'l2', 'R4', l2: 'l1', 'R6',
+  R4: 'l1', 'R5', R5: 'R6', 'R7', R6: 'R5', 'R7',
+  R7: 'R6', 'R5', R8: 'l1', 'l2'
 };
 
 /* 备选：按目标补一个付费档位，再按 ALTS 补齐 */
 function pickAlts(primary, a) {
-  var solo = a[0] === 0, goal = a[2], mode = a[3], extra = '';
+  var solo = a0 === 0, goal = a2, mode = a3, extra = '';
   if (!solo && goal === 2) extra = 'R8';
-  else if (!solo && goal === 1) extra = a[1] === 0 ? 'R5' : (a[1] === 2 ? 'R7' : 'R6');
+  else if (!solo && goal === 1) extra = a1 === 0 ? 'R5' : (a1 === 2 ? 'R7' : 'R6');
   /* AI 目标只给免费营做备选：线上为主先推线上营，线下面对面先推线下营 */
   var pool = primary === 'R8'
     ? (mode === 2 ? ['l2', 'l1'] : ['l1', 'l2'])
     : (ALTS[primary] || []);
   var out = [];
-  [extra].concat(pool).forEach(function (k) {
+  extra.concat(pool).forEach(function (k) {
     if (!k || k === primary || out.indexOf(k) > -1) return;
     if (solo && TARGETS[k].personal === false) return;  // 个人不推企业级档位
     if (goal !== 2 && k === 'R8') return;               // AI 工作坊只对 AI 目标出现
@@ -3056,9 +3058,9 @@ function pickAlts(primary, a) {
 
 /* 身份速选（按选项文字匹配） */
 var PRESETS = {
-  beginner: ['仅我自己', '零基础', '自己能上手', '免费优先'],
-  improver: ['仅我自己', '用过基础功能', '用 AI 提效', '线上为主'],
-  owner:    ['10–100 人', '用过基础功能', '团队都会用', '线下面对面']
+  beginner: '仅我自己', '零基础', '自己能上手', '免费优先',
+  improver: '仅我自己', '用过基础功能', '用 AI 提效', '线上为主',
+  owner:    '10–100 人', '用过基础功能', '团队都会用', '线下面对面'
 };
 
 /* ============================================================
@@ -3079,7 +3081,7 @@ var PRESETS = {
   }
 
   /* ---------- 排期 ---------- */
-  var TYPE_MAP = { camp: ['训练营', 'tp-camp'], live: ['直播', 'tp-live'], offline: ['线下活动', 'tp-offline'] };
+  var TYPE_MAP = { camp: '训练营', 'tp-camp', live: '直播', 'tp-live', offline: '线下活动', 'tp-offline' };
   function renderSchedule(filter) {
     var list = $('#scheduleList');
     var items = CONFIG.schedule.filter(function (it) { return filter === 'all' || it.type === filter; });
@@ -3368,7 +3370,7 @@ var PRESETS = {
   /* ============================================================
      视图路由（hash 切换）与子视图渲染
      ============================================================ */
-  var VIEW_KEYS = ['home', 'courses', 'live', 'camp', 'offline', 'enterprise'];
+  var VIEW_KEYS = 'home', 'courses', 'live', 'camp', 'offline', 'enterprise';
   var VIEW_TITLES = {
     home: '学习广场 · Quick BI × AIPro 学习体系',
     courses: '在线课堂 · 学习广场',
@@ -3646,7 +3648,7 @@ var PRESETS = {
 <script>
 (function(){
   var rolls = document.querySelectorAll('.prize-roll');
-  for (var i = 0; i < rolls.length; i++) { rolls[i].innerHTML += rolls[i].innerHTML; }
+  for (var i = 0; i < rolls.length; i++) { rollsi.innerHTML += rollsi.innerHTML; }
 })();
 </script>
 <!-- service compare: column hover highlight + module catalog toggle -->
@@ -3948,3 +3950,5 @@ var PRESETS = {
 </body>
 </html>
 
+
+】
