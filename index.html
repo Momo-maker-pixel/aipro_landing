@@ -210,6 +210,11 @@ section{scroll-margin-top:calc(84px + var(--embed-top))}
 .hh-set{display:inline-flex;align-items:center;gap:12px;padding-right:12px}
 .hh-chip{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 4px;border-radius:999px;background:transparent;border:none;font-size:13.5px;color:rgba(255,255,255,.62);white-space:nowrap}
 .hh-chip b{font-family:var(--serif);font-size:16px;font-weight:600;color:#fff;letter-spacing:.5px}
+/* 跑马灯条目可点击跳转：悬停提亮 + 键盘焦点可见 */
+a.hh-chip{cursor:pointer;transition:color .2s ease}
+a.hh-chip:hover{color:#fff}
+a.hh-chip:hover b{color:#9CC4FF}
+a.hh-chip:focus-visible{outline:2px solid rgba(156,196,255,.85);outline-offset:6px;border-radius:999px}
 .hh-set{display:inline-flex;align-items:center;gap:34px;padding-right:34px}
 @keyframes hh-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.hh-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center}.hh-set{flex-wrap:wrap;justify-content:center;padding-right:0}.hh-set+.hh-set{display:none}}
@@ -1247,18 +1252,18 @@ section{scroll-margin-top:calc(84px + var(--embed-top))}
       <div class="hh-proof reveal" aria-label="学习广场亮点">
         <div class="hh-track">
           <span class="hh-set">
-            <span class="hh-chip"><b>39 门</b>视频课 · 全部免费</span>
-            <span class="hh-chip"><b>每月开班</b>训练营 · 班主任带学</span>
-            <span class="hh-chip"><b>城市巡回</b>线下实战营 · 半天实操</span>
-            <span class="hh-chip"><b>结营证书</b>考核通过 · 官方认证</span>
-            <span class="hh-chip"><b>五档服务</b>企业培训 · 价格透明</span>
+            <a class="hh-chip" href="#/courses"><b>39 门</b>视频课 · 全部免费</a>
+            <a class="hh-chip" href="#/camp"><b>每月开班</b>训练营 · 班主任带学</a>
+            <a class="hh-chip" href="#/offline"><b>城市巡回</b>线下实战营 · 半天实操</a>
+            <a class="hh-chip" href="#/camp/camp-outline"><b>结营证书</b>考核通过 · 官方认证</a>
+            <a class="hh-chip" href="#/enterprise/ent-quickbi"><b>五档服务</b>企业培训 · 价格透明</a>
           </span>
           <span class="hh-set" aria-hidden="true">
-            <span class="hh-chip"><b>39 门</b>视频课 · 全部免费</span>
-            <span class="hh-chip"><b>每月开班</b>训练营 · 班主任带学</span>
-            <span class="hh-chip"><b>城市巡回</b>线下实战营 · 半天实操</span>
-            <span class="hh-chip"><b>结营证书</b>考核通过 · 官方认证</span>
-            <span class="hh-chip"><b>五档服务</b>企业培训 · 价格透明</span>
+            <a class="hh-chip" href="#/courses" tabindex="-1"><b>39 门</b>视频课 · 全部免费</a>
+            <a class="hh-chip" href="#/camp" tabindex="-1"><b>每月开班</b>训练营 · 班主任带学</a>
+            <a class="hh-chip" href="#/offline" tabindex="-1"><b>城市巡回</b>线下实战营 · 半天实操</a>
+            <a class="hh-chip" href="#/camp/camp-outline" tabindex="-1"><b>结营证书</b>考核通过 · 官方认证</a>
+            <a class="hh-chip" href="#/enterprise/ent-quickbi" tabindex="-1"><b>五档服务</b>企业培训 · 价格透明</a>
           </span>
         </div>
       </div>
